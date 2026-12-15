@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="galactic.fx.GalacticController" stylesheets="@galactic.css"
+      spacing="12" styleClass="dashboard">
+    <Label text="Galactic Image Processor FX" styleClass="title-label"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button fx:id="chooseFolderButton" text="Choose folder" onAction="#chooseFolder"/>
+        <Label fx:id="folderLabel" text="No input folder selected" maxWidth="Infinity"
+               HBox.hgrow="ALWAYS" styleClass="muted"/>
+        <Button fx:id="startButton" text="Start processing" onAction="#startProcessing"
+                disable="true" styleClass="primary"/>
+        <Button fx:id="openReportButton" text="Open report" onAction="#openReport" disable="true"/>
+    </HBox>
+    <Label fx:id="statusLabel" text="Choose an input folder to begin." styleClass="status"/>
+    <HBox spacing="10">
+        <VBox spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="metric">
+            <Label text="Images found" styleClass="muted"/>
+            <Label fx:id="imagesFoundLabel" text="0" styleClass="metric-value"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="metric">
+            <Label text="Successful" styleClass="muted"/>
+            <Label fx:id="successfulLabel" text="0" styleClass="metric-value"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="metric">
+            <Label text="Failed" styleClass="muted"/>
+            <Label fx:id="failedLabel" text="0" styleClass="metric-value"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="metric">
+            <Label text="Total elapsed" styleClass="muted"/>
+            <Label fx:id="totalTimeLabel" text="0.000 s" styleClass="metric-value"/>
+        </VBox>
+    </HBox>
+    <HBox spacing="14" VBox.vgrow="ALWAYS" alignment="TOP_LEFT">
+      <VBox spacing="8" minWidth="0" HBox.hgrow="ALWAYS">
+        <Label text="Image results" styleClass="section-title"/>
+        <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS" minHeight="120">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_NEXT_COLUMN"/>
+            </columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="modeColumn" text="Mode" minWidth="140" prefWidth="152" sortable="false"/>
+                <TableColumn fx:id="fileColumn" text="Input file" minWidth="180" prefWidth="335" sortable="false"/>
+                <TableColumn fx:id="timeColumn" text="Time (ms)" minWidth="80" maxWidth="104" prefWidth="95" sortable="false"/>
+            </columns>
+            <placeholder><Label text="No image results yet."/></placeholder>
+        </TableView>
+      </VBox>
+      <VBox spacing="12" minWidth="274" prefWidth="274" maxWidth="274" styleClass="mode-panel">
+        <Label text="Processing modes" styleClass="section-title"/>
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="68" halignment="RIGHT"/>
+            </columnConstraints>
+            <Label text="Sequential" GridPane.rowIndex="0"/>
+            <Label fx:id="sequentialTime" text="—" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <ProgressBar fx:id="sequentialBar" progress="0" maxWidth="Infinity" GridPane.rowIndex="1"/>
+            <Label fx:id="sequentialCount" text="0/0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label text="Direct Threads" GridPane.rowIndex="2"/>
+            <Label fx:id="directThreadsTime" text="—" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            <ProgressBar fx:id="directThreadsBar" progress="0" maxWidth="Infinity" GridPane.rowIndex="3"/>
+            <Label fx:id="directThreadsCount" text="0/0" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            <Label text="Executor" GridPane.rowIndex="4"/>
+            <Label fx:id="executorTime" text="—" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+            <ProgressBar fx:id="executorBar" progress="0" maxWidth="Infinity" GridPane.rowIndex="5"/>
+            <Label fx:id="executorCount" text="0/0" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+            <Label text="Callable" GridPane.rowIndex="6"/>
+            <Label fx:id="callableTime" text="—" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+            <ProgressBar fx:id="callableBar" progress="0" maxWidth="Infinity" GridPane.rowIndex="7"/>
+            <Label fx:id="callableCount" text="0/0" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+            <Label text="CompletableFuture" GridPane.rowIndex="8"/>
+            <Label fx:id="completableFutureTime" text="—" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+            <ProgressBar fx:id="completableFutureBar" progress="0" maxWidth="Infinity" GridPane.rowIndex="9"/>
+            <Label fx:id="completableFutureCount" text="0/0" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+        </GridPane>
+      </VBox>
+    </HBox>
+</VBox>
