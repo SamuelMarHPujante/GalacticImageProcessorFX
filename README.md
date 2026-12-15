@@ -11,6 +11,6 @@
 - `GalacticController.java`: campos FXML y métodos vacíos con los TODO del enunciado.
 - `ResultRow.java`: record para la tabla; no sustituye al `ImageResult` del proyecto anterior.
 
-Añade **tu propia implementación** de la práctica anterior, no el código de otro alumno. No se suministran filtros, imágenes ni solución. Si tus clases están en el paquete por defecto, muévelas a un paquete con nombre, por ejemplo `galactic.core` en `src/main/java/galactic/core`, y actualiza las declaraciones `package` e imports. El controlador `galactic.fx` no puede importar clases del paquete por defecto. Si los modos están dentro de `Main`, extrae su lógica reutilizable en lugar de llamar a `Main.main()` desde la ventana.
+Añade **tu propia implementación** de la práctica anterior, no el código de otro alumno. No se suministran filtros, imágenes ni solución. Si tus clases están en el paquete por defecto, muévelas a un paquete con nombre, por ejemplo `galactic.core` en `src/main/java/galactic/core`, y actualiza las declaraciones `package` e imports. El controlador `galactic.fx` no puede importar clases del paquete por defecto. Si los modos están dentro de `GalacticConsole`, extrae su lógica reutilizable en lugar de llamar a `GalacticConsole.main()` desde la ventana.
 
 Los archivos de prueba son los de tu práctica anterior. Selecciona la carpeta que contiene las imágenes y sus metadatos. Sigue los TODO del **1 al 5** y las pruebas del enunciado.

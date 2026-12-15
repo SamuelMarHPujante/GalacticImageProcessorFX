@@ -3,14 +3,13 @@ package galactic.system;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class Main {
+public class GalacticConsole {
 
     private static final Path INPUT_DIRECTORY = Path.of("input");
     private static final Path OUTPUT_DIRECTORY = Path.of("output");
