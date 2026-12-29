@@ -1,5 +1,6 @@
 package galactic.fx;
 
+import java.io.File;
 import java.nio.file.Path;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -8,9 +9,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.stage.DirectoryChooser;
 
 public class GalacticController {
-
+    //region FXML variable elements
     @FXML private Button chooseFolderButton;
     @FXML private Button startButton;
     @FXML private Button openReportButton;
@@ -45,6 +47,7 @@ public class GalacticController {
     @FXML private TableColumn<ResultRow, String> modeColumn;
     @FXML private TableColumn<ResultRow, String> fileColumn;
     @FXML private TableColumn<ResultRow, Number> timeColumn;
+    //endregion
 
     private Path inputDirectory;
     private Path reportPath;
@@ -68,6 +71,17 @@ public class GalacticController {
     private void chooseFolder(ActionEvent event) {
         // TODO 1: Use a DirectoryChooser. Save and display the selected path.
         //         Enable Start only when an input folder has been selected.
+        DirectoryChooser chooser = new DirectoryChooser();
+        chooser.setTitle("Select a folder");
+        chooser.setInitialDirectory(new File(System.getProperty("user.home")));
+
+        File folder = chooser.showDialog(null);
+        if (folder != null) {
+            String folderPath = folder.getAbsolutePath();
+            inputDirectory = Path.of(folderPath);
+            folderLabel.setText(folderPath);
+            startButton.setDisable(false);
+        }
     }
 
     @FXML

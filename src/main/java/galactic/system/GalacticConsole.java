@@ -61,14 +61,7 @@ public class GalacticConsole {
                     completableFutureTime,
                     POOL_SIZE
             );
-
-            ImageResult slowestImage = results.stream()
-                    .sorted((i1, i2) -> Long.compare(i2.elapsedMilliseconds(), i1.elapsedMilliseconds()))
-                    .collect(Collectors.toList())
-                    .get(0);
-
-            System.out.println("Slowest image: " + slowestImage.fileName() + " - " +
-                    slowestImage.elapsedMilliseconds() + " ms");
+            showSlowestImage();
         } catch (IOException e) {
             System.err.println("Unable to read the input directory: " + e.getMessage());
         } catch (InterruptedException e) {
@@ -76,6 +69,18 @@ public class GalacticConsole {
             System.err.println("Execution was interrupted: " + e.getMessage());
         }
     }
+
+    private static void showSlowestImage() {
+        ImageResult slowestImage = results.stream()
+                .sorted((i1, i2) -> Long.compare(i2.elapsedMilliseconds(), i1.elapsedMilliseconds()))
+                .collect(Collectors.toList())
+                .get(0);
+
+        System.out.println(String.format("Slowest image: %s - %d ms",
+                slowestImage.fileName(), slowestImage.elapsedMilliseconds()));
+    }
+
+    //region scanning and running methods
 
     private static List<Path> findImages(Path directory) throws IOException {
         List<Path> images = new ArrayList<>();
@@ -213,6 +218,8 @@ public class GalacticConsole {
         }
         return (System.nanoTime() - startTime) / 1_000_000;
     }
+
+    //endregion
 
     private static void resetSharedData() {
         results.clear();
